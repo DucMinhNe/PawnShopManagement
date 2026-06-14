@@ -39,6 +39,6 @@ return new class extends Migration {
      */
     public function down()
     {
-        Schema::dropIfExists('sinh_viens');
+        Schema::dropIfExists('hop_dong_cam_dos');
     }
 };
