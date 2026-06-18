@@ -82,7 +82,7 @@ class HopDongCamDoController extends Controller
             'mo_ta' => ['nullable', 'string'],
             'nguoi_cam' => ['required', 'string'],
             'so_dien_thoai' => ['required', 'regex:/^(0|\+84)?([3-9]\d{8})$/'],
-            'so_cmnd' => ['required', 'regex:/\d{9}|\d{12}/'],
+            'so_cmnd' => ['required', 'regex:/^(\d{9}|\d{12})$/'],
             'ngay_cam' => ['required', 'date'],
             'ngay_het_han_cam' => ['nullable', 'date'],
             'so_ngay_cam' => ['nullable', 'numeric'],
