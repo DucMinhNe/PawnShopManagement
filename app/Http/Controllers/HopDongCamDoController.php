@@ -65,7 +65,7 @@ class HopDongCamDoController extends Controller
      */
     public function store(Request $request)
     {
-        $imageName = $request->input('hinh_anh_mon_hang_hidden');
+        $imageName = basename((string) $request->input('hinh_anh_mon_hang_hidden'));
         if ($request->hasFile('hinh_anh_mon_hang')) {
             $oldImage = HopDongCamDo::where('id', $request->id)->value('hinh_anh_mon_hang');
             if ($oldImage && File::exists('monhang_img/' . $oldImage)) {
