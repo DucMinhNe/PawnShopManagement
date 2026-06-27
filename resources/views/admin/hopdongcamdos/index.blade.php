@@ -730,7 +730,10 @@
 
                 // Tính tiền lãi dựa trên số tiền cầm và lãi suất
                 if (soTienCam > 0 && laiSuat > 0) {
-                    const tienLaiTinhToan = soTienCam * (laiSuat / 100);
+                    // Làm tròn về số nguyên đồng. Nếu để giá trị thập phân,
+                    // toLocaleString('vi-VN') sinh ra dấu phẩy/chấm (vd 37036.8 -> "37.036,8")
+                    // và khi lưu, formatVNDInput strip hết ký tự không phải số -> "370368" (sai gấp 10 lần).
+                    const tienLaiTinhToan = Math.round(soTienCam * (laiSuat / 100));
                     $('#so_tien_lai').val(tienLaiTinhToan);
                     $('#so_tien_lai_display').val(tienLaiTinhToan.toLocaleString('vi-VN'));
                 }
